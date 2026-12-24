@@ -2,6 +2,7 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--muted:#929296;--line:#303034;--width:min(1272px,calc(100% - 280px))}
 body{margin:0;background:#161618;color:#d8d8da;font:300 16px/1.75 Inter,Arial,sans-serif}
+main:empty{min-height:100vh}
 strong{font-weight:650}
 a{color:inherit;text-decoration:none;transition:color .22s}
 a:hover,a[aria-current]{color:#eee}
@@ -82,6 +83,7 @@ h2 span{color:var(--muted);font-weight:400}
 .snow i{background:white;box-shadow:0 0 4px #c3eaff;animation-direction:reverse}
 .sunlight i{background:#fffac6;box-shadow:0 0 5px #ffff95}
 .sunlight .motes{background:linear-gradient(115deg,transparent 10%,#fff3bc38 28%,transparent 40%);animation:light 5s ease-in-out infinite alternate}
+.face.resting .motes,.face.resting .motes i,.backgrounded .face .motes,.backgrounded .face .motes i{animation-play-state:paused}
 @keyframes light{from{opacity:.25;transform:translateX(-7%)}to{opacity:1;transform:translateX(7%)}}
 @keyframes drift{
  0%{transform:translate(0,0);opacity:0}

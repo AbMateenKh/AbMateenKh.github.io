@@ -82,8 +82,8 @@ function caseStudy(g){
  const intro=projectVideoSection(g)
  const nav=[['overview','Overview'],...(intro?[['intro-video',g.slug==='relic-raiders'?'Gameplay':'Project introduction']]:[]),...(media.length?[['gameplay','Gameplay']]:[]),...profile.topics.map((t,i)=>['work-'+i,t]),['tech','Tech stack']]
  return `<div class="case-study">
- <div class="case-hero ${wide?'wide-art':'cover-art'}" style="--case-art:url('${escapeCase(hero)}')">
-  ${wide?`<img class="case-backdrop" src="${escapeCase(hero)}" alt="">`:`<img class="case-cover" src="${escapeCase(g.image)}" alt="${escapeCase(g.title)} cover art">`}
+ <div class="case-hero ${wide?'wide-art':'cover-art'}" style="--case-art:url('${imageSizes[hero]?.preview||escapeCase(hero)}')">
+  ${wide?`<img class="case-backdrop" fetchpriority="high" ${responsive(hero,wideSizes)} alt="">`:`<img class="case-cover" fetchpriority="high" ${responsive(g.image,portraitSizes)} alt="${escapeCase(g.title)} cover art">`}
   <div class="case-hero-content">${art?`<img class="case-logo" src="${art}/logo.png" alt="${escapeCase(g.title)}">`:`<div class="case-hero-title">${escapeCase(g.title)}</div>`}</div>
   <div class="case-bar"><div>${action}<a href="${anchor('overview')}">Explore case study ${icon('arrow-right')}</a></div></div>
  </div>
@@ -91,7 +91,7 @@ function caseStudy(g){
   <a class="case-back" href="#archive">${icon('arrow-left')} All titles</a>
   <section id="overview" class="case-overview">
    <small>${escapeCase(g.category)}</small><h1>${escapeCase(g.title)}</h1>
-   <div class="case-intro"><img src="${escapeCase(g.image)}" alt="${escapeCase(g.title)} cover art"><div>
+   <div class="case-intro"><img ${responsive(g.image,'240px',true)} alt="${escapeCase(g.title)} cover art"><div>
     <p>${escapeCase(g.summary)}</p>
     <div class="case-meta">${[['Role',g.role],['Duration',g.duration],['Team',g.team]].map(([k,v])=>`<span>${k} <strong>${escapeCase(v)}</strong></span>`).join('')}</div>
    </div></div>
@@ -101,7 +101,7 @@ function caseStudy(g){
   <article>
    ${intro}
    ${media.length?`<section id="gameplay"><h2><a href="${anchor('gameplay')}" aria-label="Link to gameplay">#</a> Gameplay</h2>
-    <div class="case-gallery">${media.map(m=>m.type==='video'?`<figure><video controls playsinline src="${escapeCase(m.src)}"></video><figcaption>${escapeCase(m.caption||'Gameplay video')}</figcaption></figure>`:`<figure><a href="${escapeCase(m.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${escapeCase(m.src)}" alt="${escapeCase(m.alt)}"></a><figcaption>${escapeCase(m.caption||'Gameplay screenshot')}</figcaption></figure>`).join('')}</div>
+    <div class="case-gallery">${media.map(m=>m.type==='video'?`<figure><video controls playsinline src="${escapeCase(m.src)}"></video><figcaption>${escapeCase(m.caption||'Gameplay video')}</figcaption></figure>`:`<figure><a href="${escapeCase(m.src)}" target="_blank" rel="noopener"><img ${responsive(m.src,'(max-width:719px) 94vw, 640px',true)} alt="${escapeCase(m.alt)}"></a><figcaption>${escapeCase(m.caption||'Gameplay screenshot')}</figcaption></figure>`).join('')}</div>
     ${art?`<small>Gameplay imagery: <a href="${escapeCase(g.link)}" target="_blank" rel="noopener">Steam store page</a></small>`:''}
    </section>`:''}
    ${profile.topics.map((t,i)=>`<section id="work-${i}"><h2><a href="${anchor('work-'+i)}" aria-label="Link to ${escapeCase(t)}">#</a> ${escapeCase(t)}</h2>

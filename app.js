@@ -62,16 +62,44 @@ const portfolioCovers={
  11:{src:'sandbox-portrait.png',fullPortrait:true},12:{src:'shiba-eternity-portrait.png',fullPortrait:true},
  13:{src:'relic-raiders-cover.png'}
 }
+const wideSizes='max(100vw, 130vh)', portraitSizes='min(78vw, 480px)'
+function candidatesFor(src){
+ return imageSizes[src].widths.map(w=>`optimized/${src}-${w}.webp ${w}w`).join(', ')
+}
+function responsive(src,sizes,defer=false){
+ const entry=imageSizes[src]
+ if(!entry)return `loading="lazy" src="${escapeCase(src)}"`
+ const candidates=candidatesFor(src)
+ return `sizes="${sizes}" ${defer?'data-':''}srcset="${candidates}" data-original="${src}" decoding="async"`
+}
+const nearby='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue
+  nearby.unobserve(target)
+  target.srcset=target.dataset.srcset
+ }
+},{rootMargin:'300px 0px'}):null
+function mountImages(){
+ for(const img of main.querySelectorAll('img[data-original]')){
+  img.addEventListener('error',()=>{
+   img.removeAttribute('srcset')
+   img.src=img.dataset.original
+  },{once:true})
+  if(!img.dataset.srcset)continue
+  if(nearby)nearby.observe(img)
+  else img.srcset=img.dataset.srcset
+ }
+}
 function covers(rows){
- let start=0
+
  return '<div class="grid">'+rows.map(([name,ids])=>ids.map((id,i)=>{
   const g=games[id-1]
   const cover=portfolioCovers[id]||{src:g.image}
   const effect=effects[id]
   const motes=effect?Array.from({length:14},(_,n)=>`<i style="left:${(n*37+5)%100}%;animation-delay:-${n*.78}s;animation-duration:${5+n%5}s"></i>`).join(''):''
   return `<div><div class="marker ${i===0?'start':''}">${name}</div>
-  <a class="cover" href="${route(id)}" title="${g.title}"><span class="face ${cover.framed?'authentic-framed':''} ${cover.portrait?'sacred-portrait':''} ${cover.mythya?'mythya-portrait':''} ${cover.fullPortrait?'full-portrait':''} ${effect||''}" style="--preview:url('${cover.src}');--cover-position:${cover.position||'center'}">
-  <img ${start++>=3?'loading="lazy"':''} decoding="async" src="${cover.src}" alt="${g.title}">
+  <a class="cover" href="${route(id)}" title="${g.title}"><span class="face ${cover.framed?'authentic-framed':''} ${cover.portrait?'sacred-portrait':''} ${cover.mythya?'mythya-portrait':''} ${cover.fullPortrait?'full-portrait':''} ${effect||''}" style="--preview:url('${imageSizes[cover.src].preview}');--cover-position:${cover.position||'center'}">
+  <img ${responsive(cover.src,'(max-width:719px) 46vw, (max-width:900px) 32vw, 280px',true)} alt="${g.title}">
   ${cover.framed?`<span class="cover-caption">${g.title}</span>`:''}
   ${effect?'<span class="motes" aria-hidden="true">'+motes+'</span>':''}</span></a></div>`
  }).join('')).join('')+'</div>'
@@ -130,6 +158,7 @@ function willowdale(g){
  return `<div class="willow">
  <div class="willow-film">
   <video muted loop playsinline preload="none" poster="willowdale/hero.jpg" aria-label="Willowdale gameplay: farming, exploration, combat and fishing">
+   <source media="(max-width: 719px)" src="willowdale/gameplay-mobile.mp4" type="video/mp4">
    <source src="willowdale/gameplay.mp4" type="video/mp4">
   </video>
   <img class="willow-logo" src="willowdale/logo.png" alt="Life in Willowdale: Farm Adventures">
@@ -160,7 +189,7 @@ function willowdale(g){
      <h2><a href="${anchor(i)}" aria-label="Link to ${t}">#</a> ${t}</h2>
      <p>${g.contributions[i]}.</p>
      ${i===1?'<p>The team built the PC game together. I owned the Switch port independently, including the path to Lotcheck approval.</p>':''}
-     ${i===0?`<div class="willow-shots">${shots.map((alt,j)=>`<a href="willowdale/scene-${j}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="willowdale/scene-${j}.jpg" alt="${alt}"></a>`).join('')}</div>`:''}
+     ${i===0?`<div class="willow-shots">${shots.map((alt,j)=>`<a href="willowdale/scene-${j}.jpg" target="_blank" rel="noopener"><img ${responsive('willowdale/scene-'+j+'.jpg','(max-width:719px) 94vw, 590px',true)} alt="${alt}"></a>`).join('')}</div>`:''}
      ${i===2?diagram(controller):''}
      ${i===4?'<div class="target-note"><strong>Switch targets</strong><span>35 FPS minimum · under 2.8 GB runtime memory</span></div>':''}
      ${i===6?'<p>The four wilderness zones each end in a distinct boss encounter.</p>':''}
@@ -173,6 +202,7 @@ function willowdale(g){
   </div>
  </div></div>`
 }
+let filmObserver
 function setupFilm(){
  const film=main.querySelector('.willow-film')
  const video=film.querySelector('video')
@@ -185,10 +215,24 @@ function setupFilm(){
  const play=()=>video.play().catch(sync)
  video.addEventListener('play',sync)
  video.addEventListener('pause',sync)
- video.querySelector('source').onerror=()=>{button.hidden=true}
- button.onclick=()=>video.paused?play():video.pause()
+ video.querySelector('source:last-of-type').onerror=()=>{button.hidden=true}
+ let wanted=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData
+ button.onclick=()=>{
+  wanted=video.paused
+  if(wanted)play()
+  else video.pause()
+ }
  sync()
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData)play()
+ if(!('IntersectionObserver' in window)){
+  if(wanted)play()
+  return
+ }
+ filmObserver=new IntersectionObserver(([entry])=>{
+  if(!video.isConnected)return
+  if(!entry.isIntersecting)video.pause()
+  else if(wanted)play()
+ })
+ filmObserver.observe(video)
 }
 function project(g){
  if(g.slug==='life-in-willowdale')return willowdale(g)
@@ -248,11 +292,14 @@ main.addEventListener('submit',e=>{
  window.open('https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:1,to:email,su:data.get('subject'),body:data.get('message')}),'_blank','noopener')
 })
 let current=''
+let sections=[],sectionLinks=[],activeSection,scrollFrame
 function track(){
- const sections=[...main.querySelectorAll('section')]
- if(!sections.length)return
- const active=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.34).pop()
- document.querySelectorAll('aside nav a').forEach(a=>{
+ if(!sections.length||!sectionLinks.length)return
+ const threshold=innerHeight*.34
+ const active=sections.findLast(s=>s.getBoundingClientRect().top<threshold)
+ if(active===activeSection)return
+ activeSection=active
+ sectionLinks.forEach(a=>{
   if(active&&a.hash.split(/[\/#]/).pop()===active.id)a.setAttribute('aria-current','location')
   else a.removeAttribute('aria-current')
  })
@@ -307,14 +354,32 @@ main.addEventListener('click',event=>{
   animation.play()
  })
 })
+const particles='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const entry of entries)entry.target.classList.toggle('resting',!entry.isIntersecting)
+},{rootMargin:'80px 0px'}):null
+document.addEventListener('visibilitychange',()=>main.classList.toggle('backgrounded',document.hidden))
 function render(){
  const [name,slug,part]=location.hash.slice(1).split('/')
  const game=name==='project'&&games.find(g=>g.slug===slug)
  const isArchive=name==='archive'
  const key=game?slug:isArchive?location.hash:['resume','contact'].includes(name)?name:'home'
  if(current!==key){
-  main.querySelectorAll('video').forEach(video=>video.pause())
+  main.querySelectorAll('video').forEach(video=>{
+   video.pause()
+   video.removeAttribute('src')
+   video.querySelectorAll('source').forEach(source=>source.remove())
+   video.load()
+  })
+  particles?.disconnect()
+  filmObserver?.disconnect()
+  filmObserver=null
+  nearby?.disconnect()
   main.innerHTML=game?project(game):isArchive?archive(slug):key==='resume'?resume():key==='contact'?contact():portfolio()
+  mountImages()
+  sections=Array.from(main.querySelectorAll('section'))
+  sectionLinks=main.querySelectorAll('aside nav a')
+  activeSection=null
+  if(particles)main.querySelectorAll('.motes').forEach(el=>particles.observe(el.parentElement))
   if(main.querySelector('.willow-film'))setupFilm()
   document.title=(game?.title|| (isArchive?'All Titles':key==='home'?'Portfolio':key))+' | Abdul Mateen Khan'
   main.querySelectorAll('.face img').forEach(img=>{
@@ -334,24 +399,73 @@ function render(){
  current=key
  track()
 }
-window.addEventListener('scroll',track,{passive:true})
+window.addEventListener('scroll',()=>{
+ if(!scrollFrame&&sections.length)scrollFrame=requestAnimationFrame(()=>{
+  scrollFrame=0
+  track()
+ })
+},{passive:true})
 window.addEventListener('hashchange',render)
+if(location.protocol!=='file:' && 'serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Media cache unavailable',error))
+}
+
+// Warm only the same responsive image the destination would select.
+let intentTimer, warming
+const warmed=new Set()
+function projectIntent(event){
+ const card=event.target.closest('.cover')
+ if(!card || card.contains(event.relatedTarget) || event.pointerType==='touch')return
+ clearTimeout(intentTimer)
+ if(event.type==='pointerout'||event.type==='focusout')return
+ intentTimer=setTimeout(()=>{
+  const connection=navigator.connection
+  if(document.hidden || !card.isConnected || warming || warmed.size>=4 ||
+     connection?.saveData || /2g|3g/.test(connection?.effectiveType))return
+  const slug=card.hash.split('/')[1]
+  const game=games.find(g=>g.slug===slug)
+  if(!game || warmed.has(slug))return
+  const profile=caseProfiles[slug]
+  const wide=profile?.steam||profile?.wide
+  const src=profile?.steam?'case-media/'+profile.steam+'/library_hero.jpg':wide?game.banner:game.image
+  warming=new Image()
+  warming.fetchPriority='low'
+  warming.onload=()=>{warmed.add(slug);warming=null}
+  warming.onerror=()=>{warming=null}
+  if(slug==='life-in-willowdale')warming.src='willowdale/hero.jpg'
+  else if(imageSizes[src]){
+   warming.sizes=wide?wideSizes:portraitSizes
+   warming.srcset=candidatesFor(src)
+  }else warming.src=src
+ },240)
+}
+for(const type of ['pointerover','pointerout','focusin','focusout'])main.addEventListener(type,projectIntent)
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let pointerFrame,pointer
 main.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse')return
+ if(e.pointerType!=='mouse'||reducedMotion.matches)return
  const item=e.target.closest('.cover,.panels a')
  if(!item)return
- const r=item.getBoundingClientRect()
- const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+ pointer={item,x:e.clientX,y:e.clientY}
+ if(!pointerFrame)pointerFrame=requestAnimationFrame(updatePointer)
+},{passive:true})
+function updatePointer(){
+ pointerFrame=0
+ const {item,x:clientX,y:clientY}=pointer
+ pointer=null
+ if(!item.isConnected)return
  if(!item.matches('.cover')){
   const grid=item.parentElement
   const bounds=grid.getBoundingClientRect()
-  grid.style.setProperty('--spot-x',e.clientX-bounds.left+'px')
-  grid.style.setProperty('--spot-y',e.clientY-bounds.top+'px')
+  grid.style.setProperty('--spot-x',clientX-bounds.left+'px')
+  grid.style.setProperty('--spot-y',clientY-bounds.top+'px')
   return
  }
+ const r=item.getBoundingClientRect()
+ const x=(clientX-r.left)/r.width,y=(clientY-r.top)/r.height
  item.style.setProperty('--x',x*100+'%')
  item.style.setProperty('--y',y*100+'%')
  item.style.setProperty('--rx',(0.5-y)*16+'deg')
  item.style.setProperty('--ry',(x-0.5)*20+'deg')
-})
+}
 render()
