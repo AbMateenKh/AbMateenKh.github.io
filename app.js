@@ -195,11 +195,41 @@ function project(g){
  return caseStudy(g)
 }
 function resume(){
- const jobs=[['Tensei Games','Lead Unity Developer','2024 – Present'],['Morra Games','Senior Unity Developer, Contract','2024 – 2025'],['FRAG Games','Gameplay Developer','2019 – 2023'],['Gamestorm','Gameplay Developer','2019']]
+ const jobs=[
+  {company:'Self-Employed',role:'Senior Unity Developer & Consultant',dates:'March 2026 – Present',intro:'Full-time independent Unity developer and technical consultant working with studios and founders on new and existing games.',bullets:[
+   'Unity game architecture and modular C# systems',
+   'Gameplay systems and end-to-end game development',
+   'Photon Fusion, Photon Quantum and Unity multiplayer',
+   'Performance profiling, optimization and project rescue',
+   'Cross-platform development across mobile, WebGL, PC, VR and consoles',
+   'Technical planning, architecture reviews and hands-on implementation'
+  ],closing:'Taking ownership from technical planning and architecture through development, debugging, optimization and delivery.'},
+  {company:'Morra Games',role:'Senior Unity Developer',dates:'May 2024 – November 2025',bullets:[
+   'Took ownership of stabilizing an inherited Unity architecture, contributing to core gameplay systems including AI, economy, and army control.',
+   'Contributed to performance optimization and cross-platform stability across iOS, Android, and PC in a distributed team.'
+  ]},
+  {company:'Tensei Games',role:'Unity Team Lead',dates:'January 2024 – March 2026',bullets:[
+   'Led team building, technical direction, and system architecture across multiple Unity projects while driving core platform and gameplay design decisions.',
+   'Owned end-to-end delivery, contributing hands-on to gameplay and multiplayer systems while ensuring cross-platform performance, scalability, and production stability.'
+  ]},
+  {company:'Game Train',role:'Technical Mentor',dates:'October 2022 – December 2023',bullets:[
+   'Mentored over 50 junior developers through structured programs, leading to a 75% success rate in securing entry-level positions within the competitive game industry.',
+   'Evaluated student progress through performance metrics and feedback loops, ensuring continuous improvement and adaptation of teaching methods based on industry needs.'
+  ]},
+  {company:'FRAG Games',role:'Senior Game Developer',dates:'December 2019 – December 2023',bullets:[
+   'Contributed as a core gameplay programmer on four AA titles across platforms including PS5, PS4, Nintendo Switch, Xbox, and Steam.',
+   'Designed and implemented engaging gameplay systems, combat mechanics, and player feedback loops in Unity.',
+   'Led optimization efforts to adapt complex gameplay for Nintendo Switch, enhancing performance and user experience.'
+  ]},
+  {company:'The Game Storm Studios (Pvt.) Ltd.',role:'Unity Game Developer',dates:'July 2019 – December 2019',bullets:[
+   'Delivered core gameplay features for a hyper-casual mobile game that achieved 3rd place out of 32 studios in the Telenor GameLauncher program, showcasing strong competitive performance.',
+   'Collaborated with cross-functional teams to design and implement engaging game mechanics within strict deadlines, ensuring on-time delivery in a fast-paced development environment.'
+  ]}
+ ]
  return `<article class="detail"><small>Resume / Lahore, Pakistan</small><h1>Abdul Mateen Khan</h1>
  <p>Lead Unity Developer with 7 years of experience building and shipping games across console, mobile, PC, WebGL, and XR platforms.</p>
  <a class="action" href="resume.pdf" download>${icon('download')} Download resume</a>
- <h2>Production Experience</h2>${jobs.map(([name,role,dates])=>`<div class="job"><small>${dates}</small><h3>${name}</h3>${role}</div>`).join('')}
+ <h2>Production Experience</h2>${jobs.map(job=>`<div class="job"><small>${job.dates}</small><h3>${job.role}</h3><strong class="job-company">${job.company}</strong>${job.intro?`<p>${job.intro}</p>`:''}<ul>${job.bullets.map(bullet=>`<li>${bullet}</li>`).join('')}</ul>${job.closing?`<p>${job.closing}</p>`:''}</div>`).join('')}
  <h2>Education</h2><p>BS Computer Science, Information Technology University, Lahore · 2015 – 2019</p>
  ${link('#contact','Contact me')}</article>`
 }
