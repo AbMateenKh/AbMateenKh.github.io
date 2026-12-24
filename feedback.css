@@ -1,0 +1,27 @@
+.feedback-section{margin-top:100px}
+.feedback-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.feedback-card,.feedback-empty{border:1px solid var(--line);border-radius:12px;background:#1c1c20;padding:20px}
+.feedback-card{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0}
+.feedback-wide{grid-column:1/-1}
+.feedback-source{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:#b3b3b6}
+.feedback-source>span:first-child{border:1px solid var(--line);border-radius:6px;padding:2px 9px}
+.feedback-rating{color:#e6bd80;letter-spacing:2px}
+.feedback-card blockquote,.feedback-card p{margin:0}
+.feedback-card blockquote{font-size:18px;color:#eee;overflow-wrap:anywhere}
+.feedback-preview{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:4px 0;border:0;background:none;color:#b3b3b6;font:500 14px Inter,Arial,sans-serif;cursor:pointer}
+.feedback-preview:hover{color:#eee}
+.feedback-preview .icon svg{width:16px;height:16px}
+.feedback-preview img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain}
+.feedback-preview:focus-visible,.feedback-dialog button:focus-visible{outline:2px solid #b5ffbc;outline-offset:3px}
+.feedback-credit{display:flex;flex-direction:column;line-height:1.5;color:var(--muted);font-size:14px;margin-top:auto}
+.feedback-credit strong{color:#eee;font-size:16px}
+.feedback-empty{display:flex;align-items:center;gap:14px;color:var(--muted)}
+.feedback-dialog{position:fixed;inset:0;margin:auto;max-width:min(94vw,1200px);max-height:94dvh;padding:38px 12px 12px;background:#202024;border:1px solid #49494c;border-radius:10px;color:#eee;overflow:auto}
+.feedback-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.feedback-dialog img{display:block;max-width:100%;max-height:calc(94dvh - 64px);width:auto;height:auto;object-fit:contain;margin:auto}
+.feedback-dialog button{position:absolute;right:6px;top:4px;width:32px;height:30px;display:grid;place-items:center;border:0;background:transparent;color:#eee;cursor:pointer}
+@media(max-width:600px){
+ .feedback-section{margin-top:68px}
+ .feedback-grid{grid-template-columns:1fr}
+ .feedback-card,.feedback-empty{padding:14px}
+}

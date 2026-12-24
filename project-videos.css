@@ -1,0 +1,4 @@
+.project-videos figure{margin:18px 0 28px}
+.project-videos video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101012;border:1px solid var(--line);border-radius:8px}
+.project-videos figcaption{margin-top:8px;font-size:14px;color:#b3b3b6}
+.project-videos video:focus-visible{outline:2px solid #b5ffbc;outline-offset:3px}

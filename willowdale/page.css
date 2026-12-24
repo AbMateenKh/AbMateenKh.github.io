@@ -1,0 +1,66 @@
+body:has(.willow) header{background:#10101838;text-shadow:0 1px 5px #000;color:white}
+body:has(.willow) header nav{color:#ffffffde}
+.willow-film{height:100svh;min-height:340px;position:relative;isolation:isolate;background:#161618 url(hero.jpg) center/cover}
+.willow-film video,.willow-film:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.willow-film:after{content:"";background:linear-gradient(#0003,transparent 18%,transparent 65%,#0004 86%,#161618)}
+.willow-logo{position:absolute;z-index:1;bottom:18%;left:calc((100% - var(--width))/2);width:min(36%,435px);max-height:33%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 3px 6px #0006)}
+.willow-bar{position:absolute;bottom:0;width:100%;z-index:1;background:#16161822;border-top:1px solid #ffffff1a;backdrop-filter:blur(6px)}
+.willow-bar>div{width:var(--width);height:clamp(82px,15svh,144px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+.willow-bar a,.willow-bar button{border:2px solid currentColor;border-radius:8px;background:#10151066;color:#b5ffbc;cursor:pointer;transition:background .2s}
+.willow-bar a{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:450;padding:5px 12px}
+.willow-bar button{width:46px;height:46px;border-radius:50%;color:#fff;border-width:1px}
+.willow-bar :is(a,button):hover{background:#101510bf}
+.willow-body{width:var(--width);margin:54px auto 0}
+.willow-body h1{font-size:36px;margin:24px 0 30px}
+.willow-body h1 span,.willow-body>a{font-weight:350;color:#aaa}
+.willow-overview{display:grid;grid-template-columns:minmax(175px,23%) 1fr;gap:32px;align-items:center}
+.willow-overview img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 6px 14px #0007}
+.willow-body p{margin:18px 0;max-width:75ch}
+.willow-tags{display:flex;gap:8px;flex-wrap:wrap}
+.willow-tags span{padding:1px 10px;font-size:14px;border-radius:6px;border:1px solid #ffffff30}
+.production-note{color:#aaa;font-size:14px;margin:8px 0!important}
+.willow-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.willow-highlights>div,.target-note{padding:16px;border:1px solid var(--line);border-radius:8px;background:#1c1c20}
+.willow-highlights strong,.willow-highlights span,.target-note span{display:block}
+.willow-highlights strong{font-size:24px;color:#eee;font-variant-numeric:tabular-nums}
+.willow-highlights span{white-space:pre-line;color:#b3b3b6}
+.target-note{margin:18px 0}
+.target-note span{color:#b3b3b6}
+.willow-body .layout{width:100%;padding-top:80px}
+.willow-body section{margin-bottom:64px}
+.willow-body h2{margin-bottom:12px}
+.willow-body .schematic{max-width:380px;opacity:.78;margin:24px auto}
+.willow-shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.willow-shots a:first-child{grid-column:1/-1}
+.willow-shots img{display:block;width:100%;aspect-ratio:16/9}
+.willow-shots a:hover{outline:1px solid #bbb}
+.load-chart{display:grid;gap:12px;margin:24px 0}
+.load-chart div{display:flex;gap:10px;align-items:center}
+.load-chart strong{margin-left:auto}
+.load-chart div:after{content:"";width:60%;background:#777782;height:10px}
+.load-chart div+div:after{background:linear-gradient(to right,#b5ffbc 22.22%,#313136 22.22%)}
+.willow-body .actions{margin:36px 0}
+.willow-body small a{text-decoration:underline}
+@media(max-width:900px){
+ .willow-body .layout{padding-top:44px}
+ .willow-body aside nav{display:flex;flex-wrap:wrap;column-gap:20px;margin-bottom:36px}
+ .willow-body aside nav a{height:44px;font-size:15px}
+ .willow-body aside nav a:before{display:none}
+ .willow-logo{width:min(70%,390px)}
+}
+@media(max-width:600px){
+ .willow-highlights{gap:6px}
+ .willow-highlights>div{padding:8px}
+ .willow-highlights strong{font-size:18px}
+ .willow-highlights span{font-size:12px;white-space:normal}
+ .willow-overview{display:block}
+ .willow-overview img{display:none}
+ .willow-bar a{font-size:17px;min-height:46px}
+ .willow-body h1{font-size:30px}
+ .willow-body{margin-top:32px;font-size:16px}
+ .willow-body section{margin-bottom:44px}
+ .load-chart div:after{width:48%}
+}
+@media(max-height:540px){
+ .willow-logo{bottom:90px;max-height:28%}
+}
