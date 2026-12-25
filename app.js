@@ -35,7 +35,7 @@ window.addEventListener('keydown',e=>{
  }
 })
 const groups=[
- ['AA titles',[1,2,3,4,12]],['Indie',[5,6,7,13]],['VR & XR',[8,9]],['Web3',[10,11]]
+ ['AA titles',[1,2,3,4,12]],['Indie',[5,6,7,13]],['VR & XR',[8,9]],['Web3',[10,11]],['Client work',[14]]
 ]
 const homeTitles=[['AA titles',[2,3,4,1]],['Indie',[6,5,13]]]
 const effects={1:'sunlight',3:'snow',6:'embers',7:'embers'}

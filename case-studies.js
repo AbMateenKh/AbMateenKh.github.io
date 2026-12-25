@@ -51,6 +51,24 @@ const caseProfiles={
 }
 
 const escapeCase=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+const spinPages=[
+ ['The first prediction','I got stuck in the tutorial myself. The game asked me to pick a color below the instructions. The buttons were at the top of the screen. I almost left before my first spin. I put the bonus next to each choice and anchored the tutorial prompt to the prediction bar.','The choice and its bonus compete with the scene.','Each option shows its bonus before the player taps.'],
+ ['Follow the controls','The owner was buying ads, but the average session lasted just 1.4 minutes. I recommended working on the first round before adding content. My first test was simple. Could I follow the instructions without searching the screen?','The guide sat on the left while the player’s choices were at the top. Even the wording pointed in the wrong direction.','I placed the guide directly beneath the choices. When the player moves on to Spin, the next card follows the button.'],
+ ['One interface, many screens','The client built most of the interface at runtime. It also handled input, animation and game state. Moving a menu meant checking where controller focus went when that menu disappeared. I scaled the layout from this canvas, kept tutorial cards within the safe area and excluded hidden controls from navigation. I checked smaller laptop windows and landscape phones.','Reference: 1366 × 768 canvas.','Responsive layout and safe-area navigation.'],
+ ['What did I earn?','Both spins below missed. Both still paid out. I wanted players to see what they earned, how close they were to the next unlock and what to press next. After collecting a reward, players had to pick the same color again. I traced the issue to the Spin button. The game still had the original selection, but the button hadn’t refreshed. I fixed that refresh so players could keep their pick and spin again.','Before: prediction missed.','After: rewards and next unlock are visible.'],
+ ['What I changed and why','Players could see the wheel for two to three seconds before the room lit up. I added a loading screen and checked that the scene and controls were ready when it cleared. I reproduced a predictable result three times. The server tied the outcome to wheel position. Choosing it independently would turn timing into chance. I explained that trade-off to the owner and left the mechanic unchanged.','A two-second first impression','Where I stopped'],
+ ['The first hour after the update','The owner reported 40 players online at once within an hour of publishing the update. The previous peak was 15. Ads and promotions changed too. We couldn’t isolate the effect of the redesign. Long-term retention remains unknown. “very pleased with your work and we’re on the right timeline” I delivered the updated Roblox place after testing the tutorial, rewards, replay and controller navigation.','15 to 40 concurrent players','Client feedback: SPIN Drop!']
+]
+function spinDropStudy(g){
+ const anchor=i=>'#project/spin-drop/page-'+i
+ return `<div class="layout case-layout spin-study"><aside><a href="#archive">All titles</a><nav aria-label="SPIN Drop sections">${spinPages.map(([title],i)=>`<a href="${anchor(i+1)}">${escapeCase(title)}</a>`).join('')}</nav></aside>
+ <article><small>${escapeCase(g.category)}</small><h1>SPIN Drop</h1>
+ ${spinPages.map(([title,body,before,after],i)=>`<section id="page-${i+1}"><h2>${escapeCase(title)}</h2><p>${escapeCase(body)}</p>
+ <figure><a href="spin-drop/page-${i+1}.png" target="_blank" rel="noopener"><img ${responsive('spin-drop/page-'+(i+1)+'.png','(max-width:719px) 94vw, 800px',true)} alt="${escapeCase(title)}: original presentation page"></a>
+ <figcaption>${escapeCase(before)} ${escapeCase(after)}</figcaption></figure></section>`).join('')}
+ <a href="spin-drop/Spin-Drop-Engineering.pdf">Original PDF</a>
+ <div class="actions">${link('#contact','Discuss similar work')}</div></article></div>`
+}
 // Context is drawn from the supplied project descriptions and results.
 const caseContext={
  'foodfight-culinary-combat':{0:'With up to eight players in a match, network consistency was a key release concern. The reported desync rate fell from 18% to under 2%.',1:'Prediction supported responsive local input while keeping the networking layer compatible with rollback.'},
@@ -69,6 +87,7 @@ function caseSystem(nodes){
  return `<div class="case-system" aria-label="System components">${nodes.map((n,i)=>`<div class="case-node"><span>0${i+1}</span><strong>${escapeCase(n)}</strong></div>`).join('')}</div>`
 }
 function caseStudy(g){
+ if(g.slug==='spin-drop')return spinDropStudy(g)
  const profile=caseProfiles[g.slug]||{topics:g.contributions.map((_,i)=>'Contribution '+(i+1)),systems:{}}
  const index=games.indexOf(g)
  const next=games[(index+1)%games.length]

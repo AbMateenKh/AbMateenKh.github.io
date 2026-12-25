@@ -510,4 +510,28 @@ const games = [
     ],
     "tech": ["Unity 2022.3 LTS", "C#", "Corgi Engine", "URP 2D", "SpriteShape", "Addressables", "Unity Input System", "Cinemachine", "Spine", "UniTask", "Newtonsoft JSON", "Unity Editor", "Odin Inspector"]
   }
+  ,{
+    "title": "SPIN Drop",
+    "category": "Roblox / Luau + UI Engineering",
+    "image": "spin-drop/page-1.png",
+    "banner": "spin-drop/page-1.png",
+    "summary": "I got stuck in the tutorial myself. The game asked me to pick a color below the instructions. The buttons were at the top of the screen. I almost left before my first spin.",
+    "role": "Roblox Developer",
+    "duration": "Update delivery",
+    "team": "Client project",
+    "contributions": [
+      "I put the bonus next to each choice and anchored the tutorial prompt to the prediction bar.",
+      "I placed the guide directly beneath the choices. When the player moves on to Spin, the next card follows the button.",
+      "I scaled the layout from the 1366 × 768 reference canvas, kept tutorial cards within the safe area and excluded hidden controls from navigation.",
+      "I fixed the Spin button refresh so players could keep their pick and spin again.",
+      "I added a loading screen and checked that the scene and controls were ready when it cleared.",
+      "I delivered the updated Roblox place after testing the tutorial, rewards, replay and controller navigation."
+    ],
+    "wins": [
+      {"val":"4,200+","label":"Lines in the main Luau client"},
+      {"val":"1366 × 768","label":"Reference canvas"},
+      {"val":"15 to 40","label":"Concurrent players reported by owner"}
+    ],
+    "tech": ["Roblox", "Luau", "UI Engineering"]
+  }
 ];

@@ -383,5 +383,59 @@ const imageSizes = {
    1920
   ],
   "preview": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoUAAsAPsFOoEqnpCMhsAgA8BgJZgCdMoADUe3skWOiCVswAAD+SzkCUacztN6tpppJkSbCTqi4lSXeL+OKrbaD91uSHI6nvDdHvS5siMnI17xolAQYGysUqx+7FboZyVOlvFk8mxcImTFL/XyJIAAA"
+ },
+ "spin-drop/page-1.png": {
+  "widths": [
+   640,
+   960,
+   1440,
+   1800
+  ],
+  "preview": ""
+ },
+ "spin-drop/page-2.png": {
+  "widths": [
+   640,
+   960,
+   1440,
+   1800
+  ],
+  "preview": ""
+ },
+ "spin-drop/page-3.png": {
+  "widths": [
+   640,
+   960,
+   1440,
+   1800
+  ],
+  "preview": ""
+ },
+ "spin-drop/page-4.png": {
+  "widths": [
+   640,
+   960,
+   1440,
+   1800
+  ],
+  "preview": ""
+ },
+ "spin-drop/page-5.png": {
+  "widths": [
+   640,
+   960,
+   1440,
+   1800
+  ],
+  "preview": ""
+ },
+ "spin-drop/page-6.png": {
+  "widths": [
+   640,
+   960,
+   1440,
+   1800
+  ],
+  "preview": ""
  }
 }
