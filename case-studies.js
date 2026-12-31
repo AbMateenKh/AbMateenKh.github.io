@@ -51,6 +51,15 @@ const caseProfiles={
 }
 
 const escapeCase=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+const foodStudyTitles=['Food Fight: Culinary Combat','What release depended on','From 5–10 FPS to around 50','One arena, four viewpoints','The corner that stopped players','A disconnect, two different fixes','What I took from the port']
+function foodStudy(){
+ return `<section id="switch-case-study"><h2><a href="#project/foodfight-culinary-combat/switch-case-study">#</a> Nintendo Switch engineering case study</h2>
+ <p>I took Atari’s multiplayer shooter from PC to Nintendo Switch as the sole engineer on the port. I raised frame rates in demanding arenas from 5–10 FPS to around 50 and secured Nintendo’s approval.</p>
+ <div class="case-highlights"><div><strong>5–10 → ~50 FPS</strong><span>Frame rate in demanding arenas</span></div><div><strong>Passed</strong><span>Nintendo certification</span></div><div><strong>6+ months</strong><span>Leading the Switch port</span></div></div>
+ <p>I handled local and online play, controller assignment, player profiles and save data. Frame rates are estimates from the same demanding Switch scenes before and after optimization.</p>
+ <p><a href="food-fight-study/Food-Fight-Switch-Case-Study-v4.pdf" target="_blank" rel="noopener">View original PDF</a></p></section>
+ ${foodCaseSections.map(part=>`<section class="food-integrated" id="food-${part.id}">${part.html.replaceAll('<img ', '<img loading="lazy" decoding="async" ')}</section>`).join('')}`
+}
 const spinPages=[
  ['The first prediction','I got stuck in the tutorial myself. The game asked me to pick a color below the instructions. The buttons were at the top of the screen. I almost left before my first spin. I put the bonus next to each choice and anchored the tutorial prompt to the prediction bar.','The choice and its bonus compete with the scene.','Each option shows its bonus before the player taps.'],
  ['Follow the controls','The owner was buying ads, but the average session lasted just 1.4 minutes. I recommended working on the first round before adding content. My first test was simple. Could I follow the instructions without searching the screen?','The guide sat on the left while the player’s choices were at the top. Even the wording pointed in the wrong direction.','I placed the guide directly beneath the choices. When the player moves on to Spin, the next card follows the button.'],
@@ -99,7 +108,7 @@ function caseStudy(g){
  const external=g.link?.startsWith('https:')
  const action=external?`<a class="case-action" href="${escapeCase(g.link)}" target="_blank" rel="noopener">${icon(g.link.includes('steampowered')?'gamepad-2':'arrow-up-right')} ${g.link.includes('steampowered')?'View on Steam':'Visit website'}</a>`:`<a class="case-action" href="#contact">${icon('mail')} Discuss similar work</a>`
  const intro=projectVideoSection(g)
- const nav=[['overview','Overview'],...(intro?[['intro-video',g.slug==='relic-raiders'?'Gameplay':'Project introduction']]:[]),...(media.length?[['gameplay','Gameplay']]:[]),...profile.topics.map((t,i)=>['work-'+i,t]),['tech','Tech stack']]
+ const nav=[['overview','Overview'],...(g.slug==='foodfight-culinary-combat'?[['switch-case-study','Switch case study'],['food-s3','Frame rate'],['food-s4','Four viewpoints'],['food-s5','Movement prediction'],['food-s6','Certification'],['food-s7','Lessons']]:[]),...(intro?[['intro-video',g.slug==='relic-raiders'?'Gameplay':'Project introduction']]:[]),...(media.length?[['gameplay','Gameplay']]:[]),...profile.topics.map((t,i)=>['work-'+i,t]),['tech','Tech stack']]
  return `<div class="case-study">
  <div class="case-hero ${wide?'wide-art':'cover-art'}" style="--case-art:url('${imageSizes[hero]?.preview||escapeCase(hero)}')">
   ${wide?`<img class="case-backdrop" fetchpriority="high" ${responsive(hero,wideSizes)} alt="">`:`<img class="case-cover" fetchpriority="high" ${responsive(g.image,portraitSizes)} alt="${escapeCase(g.title)} cover art">`}
@@ -118,6 +127,7 @@ function caseStudy(g){
   </section>
   <div class="layout case-layout"><aside><nav aria-label="${escapeCase(g.title)} case study">${nav.map(([id,t])=>`<a href="${anchor(id)}">${escapeCase(t)}</a>`).join('')}</nav></aside>
   <article>
+   ${g.slug==='foodfight-culinary-combat'?foodStudy():''}
    ${intro}
    ${media.length?`<section id="gameplay"><h2><a href="${anchor('gameplay')}" aria-label="Link to gameplay">#</a> Gameplay</h2>
     <div class="case-gallery">${media.map(m=>m.type==='video'?`<figure><video controls playsinline src="${escapeCase(m.src)}"></video><figcaption>${escapeCase(m.caption||'Gameplay video')}</figcaption></figure>`:`<figure><a href="${escapeCase(m.src)}" target="_blank" rel="noopener"><img ${responsive(m.src,'(max-width:719px) 94vw, 640px',true)} alt="${escapeCase(m.alt)}"></a><figcaption>${escapeCase(m.caption||'Gameplay screenshot')}</figcaption></figure>`).join('')}</div>
